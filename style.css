@@ -1472,3 +1472,33 @@ img { background: var(--soft); }
   .web-card .browser-screen { flex: 1; aspect-ratio: auto; min-height: 280px; }
   .web-card .web-meta { margin-top: 0; }
 }
+
+/* v5 — menu never overflows over the logo, on any phone height */
+@media (max-width: 760px) {
+  .nav-links {
+    justify-content: flex-start;
+    padding-top: calc(var(--nav-height) + 16px);
+    overscroll-behavior: contain;
+  }
+  .nav-links > a:first-child { margin-top: auto; }
+  .nav-links .menu-extra { margin-bottom: auto; }
+  .nav-links > a { font-size: clamp(1.75rem, min(9vw, 5.6vh), 2.8rem); padding: 4px 0; }
+  .nav-links > a.nav-cta { margin-top: clamp(12px, 2.5vh, 22px); }
+  .menu-extra { margin-top: clamp(18px, 3.5vh, 34px); padding-top: clamp(14px, 2.5vh, 22px); }
+  /* closing: everything fades out together, no staggered stragglers */
+  .nav-links:not(.show) > a,
+  .nav-links:not(.show) .menu-extra { transition: opacity .2s ease, transform .2s ease; transition-delay: 0s; }
+  .nav-links { z-index: 1000; }
+  .nav::before {
+    content: "";
+    position: fixed;
+    z-index: 1001;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    background: var(--bg);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .15s ease;
+  }
+  .nav.menu-open::before { opacity: 1; transition: opacity .2s ease .35s; }
+}
