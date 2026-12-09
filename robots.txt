@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hecs-drone-services.netlify.app/sitemap.xml
+Sitemap: https://hectorsdrones.dpdns.org/sitemap.xml
