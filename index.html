@@ -319,6 +319,7 @@
         <h2 class="section-title reveal">Reserve Your Session</h2>
         <p class="section-sub reveal">Pick a time that suits you. After booking, you'll get a confirmation email asking for the full address and any access details.</p>
         <div class="booking-card reveal">
+          <div class="cal-loading" id="calLoading" aria-hidden="true"><span></span>Loading available dates…</div>
           <div class="cal-embed" id="my-cal-inline-30min"></div>
           <script>
             window.loadCalEmbed = function () {
@@ -362,7 +363,7 @@
             };
           </script>
         </div>
-        <p class="pricing-note reveal">Prefer to chat first? <a href="#contact">Text or email me</a> and I'll usually reply the same day.</p>
+        <p class="pricing-note reveal">Calendar not showing? <a href="https://cal.eu/hectors-drone-services/30min" target="_blank" rel="noopener">Open the booking page</a>. Prefer to chat first? <a href="#contact">Text or email me</a> and I'll usually reply the same day.</p>
       </div>
     </section>
 
@@ -511,11 +512,23 @@
     }));
     window.addEventListener('resize', () => { if (!isMobile()) closeMenu(); });
 
+    // Hide the loading message once the calendar appears; if it can't load, show the direct link
+    const calBox = document.getElementById('my-cal-inline-30min');
+    const calLoading = document.getElementById('calLoading');
+    new MutationObserver((m, obs) => {
+      if (calBox.querySelector('iframe')) { setTimeout(() => calLoading.classList.add('done'), 900); obs.disconnect(); }
+    }).observe(calBox, { childList: true, subtree: true });
+    const calFallback = () => {
+      if (calBox.querySelector('iframe')) return;
+      calLoading.innerHTML = 'The calendar couldn\u2019t load here. <a href="https://cal.eu/hectors-drone-services/30min" target="_blank" rel="noopener">Open the booking page</a>';
+      calLoading.classList.add('failed');
+    };
+
     // Load the booking calendar only when it's about to be seen (faster first load)
     const bookingEl = document.getElementById('booking');
     if ('IntersectionObserver' in window) {
       const calObs = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) { window.loadCalEmbed(); calObs.disconnect(); }
+        if (entries.some((e) => e.isIntersecting)) { window.loadCalEmbed(); calObs.disconnect(); setTimeout(calFallback, 10000); }
       }, { rootMargin: '900px 0px' });
       calObs.observe(bookingEl);
     } else { window.loadCalEmbed(); }

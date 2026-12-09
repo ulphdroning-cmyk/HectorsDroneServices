@@ -1541,3 +1541,34 @@ img { background: var(--soft); }
   html { font-size: 18.5px; }
 }
 .nw { white-space: nowrap; }
+
+/* Booking calendar loading state */
+.booking-card { position: relative; }
+.cal-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  color: var(--muted);
+  font-size: .92rem;
+  text-align: center;
+  transition: opacity .4s ease;
+}
+.cal-loading span {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+}
+.cal-loading.done { opacity: 0; pointer-events: none; }
+.cal-loading.failed { z-index: 2; background: var(--surface); }
+.cal-loading a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.cal-embed { position: relative; z-index: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
