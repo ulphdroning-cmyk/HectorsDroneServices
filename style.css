@@ -109,13 +109,14 @@ h3, h4 { font-family: var(--sans); font-weight: 600; letter-spacing: -.01em; lin
 }
 
 .nav-brand img {
-  width: 36px;
-  height: 36px;
-  padding: 4px;
-  object-fit: contain;
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border: 0;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(17,18,20,.08), 0 4px 12px rgba(0,0,0,.12);
+  box-shadow: none;
+  outline: 0;
 }
 
 .nav-links {
@@ -387,13 +388,12 @@ section {
 
 #services .section-title::before { content: "01 — Services"; }
 #portfolio .section-title::before { content: "02 — Portfolio"; }
-#comparison .section-title::before { content: "03 — Before & after"; }
-#how .section-title::before { content: "04 — Process"; }
-#why .section-title::before { content: "05 — Why me"; }
-#pricing .section-title::before { content: "06 — Pricing"; }
-#websites .section-title::before { content: "07 — Web design"; }
-#reviews .section-title::before { content: "08 — Reviews"; }
-#booking .section-title::before { content: "09 — Booking"; }
+#how .section-title::before { content: "03 — Process"; }
+#why .section-title::before { content: "04 — Why me"; }
+#pricing .section-title::before { content: "05 — Pricing"; }
+#websites .section-title::before { content: "06 — Web design"; }
+#reviews .section-title::before { content: "07 — Reviews"; }
+#booking .section-title::before { content: "08 — Booking"; }
 #about .section-title::before { content: "About"; }
 #faq .section-title::before { content: "FAQs"; }
 #contact .section-title::before { content: "Get in touch"; }
@@ -1389,3 +1389,86 @@ img { background: var(--soft); }
 .nav.menu-open { transition: color .25s ease .22s, background .3s ease, border-color .3s ease; }
 .area-line a { color: #fff; border-bottom: 1px solid rgba(255,255,255,.4); }
 .area-line + .area-line { margin-top: -22px; }
+
+
+/* =========================================================
+   v4 — website offer
+   ========================================================= */
+.web-grid { align-items: stretch; }
+
+.web-offer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: var(--radius);
+  color: #fff;
+  background:
+    radial-gradient(600px 300px at 100% 0%, rgba(231,201,143,.16), transparent 70%),
+    var(--ink);
+  box-shadow: 0 30px 60px -24px rgba(17,18,20,.45);
+}
+
+.web-offer h3 {
+  margin-bottom: 16px;
+  color: rgba(255,255,255,.6);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.web-offer .price {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 6vw, 4.2rem);
+  line-height: 1;
+}
+
+.web-offer .price span { margin-right: 4px; color: rgba(255,255,255,.5); font-family: var(--sans); font-size: .9rem; }
+.web-offer-intro { color: rgba(255,255,255,.72); }
+
+.web-offer ul {
+  display: grid;
+  gap: 11px;
+  margin: 24px 0;
+  padding: 24px 0 0;
+  border-top: 1px solid rgba(255,255,255,.14);
+  list-style: none;
+  color: rgba(255,255,255,.9);
+  font-size: .95rem;
+}
+
+.web-offer li { display: flex; gap: 12px; }
+.web-offer li::before { content: "—"; color: #e7c98f; }
+
+.web-offer-upsell {
+  display: grid;
+  gap: 2px;
+  margin: auto 0 22px;
+  padding: 16px 18px;
+  border: 1px solid rgba(231,201,143,.35);
+  border-radius: 14px;
+  background: rgba(231,201,143,.08);
+}
+
+.web-offer-upsell strong { font-weight: 600; }
+.web-offer-upsell span { color: #e7c98f; font-size: .9rem; }
+
+.web-offer .btn { color: var(--ink); background: #fff; border-color: #fff; }
+.web-offer .btn:hover { background: #f1efe9; }
+.web-offer-small { margin-top: 14px; color: rgba(255,255,255,.45); font-size: .78rem; text-align: center; }
+
+.web-card .browser-screen { aspect-ratio: 16 / 9; }
+.web-card .browser-screen img { object-position: left top; }
+.web-card .web-meta { margin-top: auto; }
+.web-card .browser { padding-bottom: 0; }
+
+/* Logo: blend its white background into light backgrounds so no edge shows */
+.nav.is-scrolled .nav-brand img,
+.nav.menu-open .nav-brand img { mix-blend-mode: multiply; }
+@media (min-width: 981px) {
+  .web-card .browser { display: flex; flex: 1; flex-direction: column; }
+  .web-card .browser-screen { flex: 1; aspect-ratio: auto; min-height: 280px; }
+  .web-card .web-meta { margin-top: 0; }
+}
