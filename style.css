@@ -1387,3 +1387,5 @@ img { background: var(--soft); }
 
 .hero h1 .hero-headline { display: block; }
 .nav.menu-open { transition: color .25s ease .22s, background .3s ease, border-color .3s ease; }
+.area-line a { color: #fff; border-bottom: 1px solid rgba(255,255,255,.4); }
+.area-line + .area-line { margin-top: -22px; }
