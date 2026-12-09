@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="plsHOxizIWTgHru7TjI3I1_54KKb3ot6PQBCvHGAI0A">
-  <meta name="description" content="Professional drone photography and videography from Hector's Droning Services.">
-  <title>Hector's Droning Services</title>
+  <title>Hector's Droning Services | Drone Photography &amp; Video in West Meon &amp; the Meon Valley</title>
+  <meta name="description" content="Local drone photography and 4K aerial video across West Meon, East Meon and the Meon Valley. Houses, holiday lets, local businesses and land. Photo packages from £40, delivered in 48–72 hours.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hector's Droning Services – Drone photography in the Meon Valley">
+  <meta property="og:description" content="Aerial photos and 4K drone video from £40. Delivered in 48–72 hours.">
+  <meta property="og:url" content="https://hecs-drone-services.netlify.app/">
+  <meta property="og:image" content="https://hecs-drone-services.netlify.app/portfolio/DJI_0254.JPG">
+  <link rel="canonical" href="https://hecs-drone-services.netlify.app/">
   <link rel="icon" type="image/png" sizes="32x32" href="portfolio/logo.png">
   <link rel="icon" type="image/png" sizes="16x16" href="portfolio/logo.png">
   <link rel="apple-touch-icon" href="portfolio/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="portfolio/hero-poster.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,59 +36,154 @@
       </button>
       <div class="nav-links" id="navLinks">
         <a href="#services">Services</a>
-        <a href="#booking">Book Session</a>
         <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#websites">Websites</a>
+        <a href="#reviews">Reviews</a>
         <a href="#faq">FAQs</a>
         <a href="#contact">Contact</a>
+        <a href="#booking" class="nav-cta">Book a Session</a>
       </div>
     </div>
   </nav>
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="portfolio/hero-poster.jpg" aria-hidden="true">
         <source src="drone-video.mp4" type="video/mp4">
       </video>
       <div class="hero-content">
-        <h1 id="hero-title">Discover a New Perspective</h1>
-        <p class="lead">Professional Drone Photography &amp; Videography</p>
-        <a class="btn" href="#booking">Book a Session</a>
+        <span class="hero-eyebrow">Local drone pilot<span class="hide-sm"> · West Meon &amp; the Meon Valley</span><span class="show-sm"> · Meon Valley</span></span>
+        <h1 id="hero-title">Discover a <em>new perspective</em></h1>
+        <p class="lead">Aerial photos and 4K drone video for homes, holiday lets, farms and local businesses. Delivered in 48–72 hours.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#booking">Book a Session</a>
+          <a class="btn btn-ghost" href="#portfolio">See my work</a>
+        </div>
+        <p class="hero-price">Photo packages from <strong>£40</strong></p>
+        <a class="hero-proof" href="#reviews"><span class="stars">★★★★★</span> “Professional and flexible… we would highly recommend his services.” <em>– Meonstoke Primary School</em></a>
       </div>
+      <a class="scroll-cue" href="#trust" aria-label="Scroll down"><span></span></a>
     </section>
+
+    <div class="trust-strip" id="trust">
+      <ul class="container">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>CAA Flyer ID pilot</li>
+        <!-- Once you have insurance: remove the comment markers from the start and end of the next line to show "Fully insured" -->
+        <!-- <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/></svg>Fully insured</li> -->
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>48–72 hour delivery</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2"/></svg>4K, colour-graded</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>Free weather reschedule</li>
+      </ul>
+    </div>
 
     <section id="services">
       <div class="container">
-        <h2 class="section-title reveal">Our Services</h2>
+        <h2 class="section-title reveal">What I Shoot</h2>
+        <p class="section-sub reveal">Aerial shots that make people stop scrolling, click and book.</p>
         <div class="services">
           <article class="service reveal">
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" role="img"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-7h6v7M7 10h.01M17 10h.01"/></svg>
             </div>
-            <h3>Estate Cinematics</h3>
-            <p>Showcasing properties with amazing views and polished edits.</p>
+            <h3>Property &amp; Estate Cinematics</h3>
+            <p>Show off the house, garden and setting. Perfect for sales listings and showing what makes a home special.</p>
           </article>
           <article class="service reveal">
             <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" role="img"><path d="M3 21h18M5 21V9h14v12M8 9V5h8v4M8 13h8M8 17h8"/><path d="m3 9 4-4 4 4 4-4 6 4"/></svg>
+              <svg viewBox="0 0 24 24" role="img"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/></svg>
             </div>
-            <h3>Construction</h3>
-            <p>Birds-eye view progress tracking and site changes.</p>
+            <h3>Businesses, Schools &amp; Holiday Lets</h3>
+            <p>Schools, B&amp;Bs, farm shops, pubs and venues. Eye-catching photos and clips for your website, Airbnb and socials.</p>
           </article>
           <article class="service reveal">
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" role="img"><path d="m14.7 6.3 3-3a4.2 4.2 0 0 0 3.1 5.7l-8.2 8.2a2.1 2.1 0 1 1-3-3l8.2-8.2a4.2 4.2 0 0 0-3.1-5.7Z"/><path d="m5 19-2 2M8 16l-2-2"/></svg>
             </div>
-            <h3>Inspections</h3>
-            <p>Detailed imagery of roofs for safety assessments.</p>
+            <h3>Roof &amp; Solar Photos</h3>
+            <p>Clear close-up shots of roofs, gutters and solar panels, with no ladders needed. Handy to share with your roofer.</p>
           </article>
           <article class="service reveal">
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" role="img"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/><circle cx="16.5" cy="10" r="1.5"/></svg>
             </div>
-            <h3>Aerial Surveying</h3>
-            <p>Terrain viewing to support planning and measurements.</p>
+            <h3>Land, Farms &amp; Events</h3>
+            <p>Big-picture views of land and grounds, plus celebrations and events captured from above.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <h2 class="section-title reveal">Portfolio</h2>
+        <p class="section-sub reveal">Recent shots from around the Meon Valley and beyond. Tap any photo to see it full size.</p>
+        <div class="portfolio-grid">
+          <figure class="tile col-8 reveal" tabindex="0">
+            <img src="portfolio/DJI_0254.JPG" alt="Aerial photo of a large stone and timber house with gardens" loading="lazy" decoding="async">
+            <div class="overlay"><h4>House Aerials</h4><span>Property</span></div>
+          </figure>
+          <figure class="tile col-4 reveal" tabindex="0">
+            <img src="portfolio/DJI_0255.JPG" alt="Top-down drone view of a slate roof and driveway" loading="lazy" decoding="async">
+            <div class="overlay"><h4>Bird's-Eye View</h4><span>Overhead</span></div>
+          </figure>
+          <figure class="tile col-4 reveal" tabindex="0">
+            <img src="portfolio/DJI_0050.JPG" alt="Aerial view of houses around a sweeping gravel drive" loading="lazy" decoding="async">
+            <div class="overlay"><h4>Estate &amp; Grounds</h4><span>Property</span></div>
+          </figure>
+          <figure class="tile col-4 reveal" tabindex="0">
+            <img src="portfolio/DJI_0025.JPG" alt="Overhead drone view of a large lawn and garden" loading="lazy" decoding="async">
+            <div class="overlay"><h4>Gardens &amp; Land</h4><span>Land</span></div>
+          </figure>
+          <figure class="tile col-4 reveal" tabindex="0">
+            <img src="portfolio/DJI_0340.webp" alt="Close aerial view of a roof ridge with solar panels" loading="lazy" decoding="async">
+            <div class="overlay"><h4>Roof &amp; Solar</h4><span>Roofs</span></div>
+          </figure>
+          <figure class="tile col-12 tile-wide reveal" tabindex="0">
+            <img src="portfolio/portfolio1.jpg" alt="Drone shot of a coastal sunset over the sea" loading="lazy" decoding="async">
+            <div class="overlay"><h4>Nature &amp; Terrain</h4><span>Landscape</span></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="container">
+        <h2 class="section-title reveal">The Difference Aerial Makes</h2>
+        <p class="section-sub reveal">Drag the slider. A ground photo shows a house, but a drone shot shows the scale, layout and surroundings.</p>
+        <div class="ba-slider reveal" id="baSlider">
+          <img src="portfolio/before.jpg" alt="Standard ground-level photo of the house" loading="lazy" decoding="async">
+          <img class="ba-after" src="portfolio/after.jpg" alt="Drone photo of the same house from above" loading="lazy" decoding="async">
+          <span class="comparison-label">BEFORE · GROUND</span>
+          <span class="comparison-label accent ba-label-right">AFTER · DRONE</span>
+          <div class="ba-handle" aria-hidden="true"><span>⟷</span></div>
+          <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Drag to compare the ground photo with the drone photo">
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2 class="section-title reveal">How It Works</h2>
+        <p class="section-sub reveal">From first message to finished photos in a few days, with no hassle.</p>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Book or message me</h3>
+            <p>Pick a time in the calendar, or text me what you need. I'll confirm the price before anything happens.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <h3>I check the site &amp; fly</h3>
+            <p>I check the airspace, weather and location, then capture everything, usually in about 30 minutes.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Edited &amp; delivered</h3>
+            <p>Edited photos and colour-graded video land in your inbox within 48–72 hours, ready to use.</p>
+          </li>
+        </ol>
+        <div class="section-cta reveal"><a class="btn" href="#booking">Book a Session</a><span>Photo packages from £40</span></div>
       </div>
     </section>
 
@@ -94,30 +197,132 @@
               <svg viewBox="0 0 24 24" role="img"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2M7 10h.01M10 10h.01"/></svg>
             </div>
             <h3>4K Cinematic Quality</h3>
-            <p>High-resolution footage with professional colour grading.</p>
+            <p>High-resolution footage, with every photo edited and every video colour-graded.</p>
           </article>
           <article class="service reveal">
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" role="img"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
             </div>
             <h3>Fast Turnaround</h3>
-            <p>Edited footage delivered quickly without compromising quality.</p>
+            <p>Most jobs are edited and delivered within 48–72 hours, ready to use straight away.</p>
           </article>
           <article class="service reveal">
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" role="img"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>
             </div>
             <h3>Safety First</h3>
-            <p>Detailed pre-flight checks and location assessments every time.</p>
+            <p>CAA Flyer ID holder. I check airspace, weather and the location before every flight.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title reveal">Pricing</h2>
+        <p class="section-sub reveal">Simple, upfront prices. No hidden extras, and free rescheduling if the weather's bad.</p>
+        <div class="services">
+          <article class="service price-card reveal">
+            <h3>Photo Package</h3>
+            <p class="price"><span>From</span> £40</p>
+            <ul>
+              <li>Up to 30 minutes on-site</li>
+              <li>10+ edited high-resolution photos</li>
+              <li>Ready for listings &amp; socials</li>
+            </ul>
+            <a class="btn btn-ghost" href="#booking">Book photos</a>
+          </article>
+          <article class="service price-card reveal">
+            <h3>Video Package</h3>
+            <p class="price"><span>From</span> £70</p>
+            <ul>
+              <li>4K aerial footage</li>
+              <li>Edited, colour-graded highlight video</li>
+              <li>Plus a short clip for social media</li>
+            </ul>
+            <a class="btn btn-ghost" href="#booking">Book video</a>
+          </article>
+          <article class="service price-card featured reveal">
+            <span class="badge">Best value</span>
+            <h3>Website + Drone</h3>
+            <p class="price"><span>From</span> £150</p>
+            <ul>
+              <li>A modern, mobile-friendly website</li>
+              <li>Your own aerial photos &amp; video built in</li>
+              <li>Stand out from your competitors</li>
+            </ul>
+            <a class="btn" href="#contact">Ask about this</a>
+          </article>
+        </div>
+        <p class="pricing-note reveal">Something different in mind, like brand shoots or special requests? <a href="#contact">Get a custom quote</a>.</p>
+      </div>
+    </section>
+
+    <section id="websites">
+      <div class="container">
+        <h2 class="section-title reveal">Websites I've Built</h2>
+        <p class="section-sub reveal">As well as flying, I design fast, modern websites for local businesses and groups. Add drone footage and you get a site nobody else nearby has.</p>
+        <div class="web-grid">
+          <a class="web-card reveal" href="https://welcometotable3.com" target="_blank" rel="noopener">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>welcometotable3.com</span></div>
+              <div class="browser-screen t3">
+                <!-- To show a real screenshot: save one as portfolio/table3.jpg and it will appear here automatically -->
+                <img src="portfolio/table3.jpg" alt="Screenshot of the Table #3 website" loading="lazy" onerror="this.remove()">
+                <div class="t3-mock">
+                  <strong>Table #3</strong>
+                  <span>A circle of women supporting women, opening doors and succeeding together.</span>
+                </div>
+              </div>
+            </div>
+            <div class="web-meta">
+              <div><h3>Table #3</h3><p>Website for a women's networking circle</p></div>
+              <span class="web-link">Visit site ↗</span>
+            </div>
+          </a>
+          <a class="web-card web-card-next reveal" href="#contact">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>yourbusiness.co.uk</span></div>
+              <div class="browser-screen next">
+                <div class="next-inner">
+                  <span class="next-plus">+</span>
+                  <strong>Your business could be next</strong>
+                  <span>Website + drone package from £150</span>
+                </div>
+              </div>
+            </div>
+            <div class="web-meta">
+              <div><h3>Need a website?</h3><p>Mobile-friendly, fast and built around your photos</p></div>
+              <span class="web-link">Get in touch →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="reviews">
+      <div class="container">
+        <h2 class="section-title reveal">What Clients Say</h2>
+        <figure class="testimonial reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>
+            <p>“We are delighted with the drone footage Hector created for our school. The quality was great, and he was professional and flexible throughout, happily accommodating our requested changes and adding audio to the final video. We are really pleased with the footage and offered fantastic value for money. We would highly recommend his services.”</p>
+          </blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">K</span>
+            <span><strong>Kim</strong><br>Meonstoke Primary School</span>
+          </figcaption>
+        </figure>
+        <!-- To add another review: copy the <figure class="testimonial"> ... </figure> block above and change the words and name -->
+        <div class="section-cta reveal"><a class="btn" href="#booking">Book a Session</a><span>Join happy clients across the Meon Valley</span></div>
       </div>
     </section>
 
     <section id="booking">
       <div class="container">
         <h2 class="section-title reveal">Reserve Your Session</h2>
-        <p class="section-sub reveal">After booking, you'll receive a confirmation email where we’ll request the full shoot address and any access details.</p>
+        <p class="section-sub reveal">Pick a time that suits you. After booking, you'll get a confirmation email asking for the full address and any access details.</p>
         <div class="booking-card reveal">
           <div class="cal-embed" id="my-cal-inline-30min"></div>
           <script>
@@ -156,81 +361,25 @@
               config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
               calLink: "hectors-drone-services/30min"
             });
-            Cal.ns["30min"]("ui", { hideEventTypeDetails: false, layout: "month_view", theme: "dark" });
+            Cal.ns["30min"]("ui", { hideEventTypeDetails: false, layout: "month_view", theme: "light" });
           </script>
         </div>
+        <p class="pricing-note reveal">Prefer to chat first? <a href="#contact">Text or email me</a> and I'll usually reply the same day.</p>
       </div>
     </section>
 
-    <section id="pricing">
-      <div class="container">
-        <h2 class="section-title reveal">Pricing</h2>
-        <p class="section-sub reveal">Simple and transparent packages.</p>
-        <div class="services">
-          <article class="service reveal">
-            <h3>Photo Package</h3>
-            <p><strong>From £40</strong></p>
-            <p>Up to 30 minutes on-site shooting</p>
-            <p>10+ edited high-resolution images</p>
-          </article>
-          <article class="service reveal">
-            <h3>Construction Package</h3>
-            <p><strong>From £70</strong></p>
-            <p>Progress tracking</p>
-            <p>4K edited highlight video</p>
-          </article>
-          <article class="service reveal">
-            <h3>Custom Project</h3>
-            <p><strong>Quote Required</strong></p>
-            <p>Brand shoots, surveys &amp; special requests</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="portfolio">
-      <div class="container">
-        <h2 class="section-title reveal">Portfolio</h2>
-        <div class="portfolio-grid">
-          <figure class="tile col-8 reveal">
-            <img src="portfolio/DJI_0254.JPG" alt="Aerial Shot 1" loading="lazy" decoding="async">
-            <div class="overlay"><h4>House Aerials</h4></div>
-          </figure>
-          <figure class="tile col-4 reveal">
-            <img src="portfolio/DJI_0255.JPG" alt="Aerial Shot 2" loading="lazy" decoding="async">
-            <div class="overlay"><h4>Birds eye view</h4></div>
-          </figure>
-          <figure class="tile col-6 reveal">
-            <img src="portfolio/DJI_0340.webp" alt="Aerial roof inspection showing solar panels" loading="lazy" decoding="async">
-            <div class="overlay"><h4>Roof &amp; Solar Inspection</h4></div>
-          </figure>
-          <figure class="tile col-6 reveal">
-            <img src="portfolio/portfolio1.jpg" alt="Aerial Shot 3" loading="lazy" decoding="async">
-            <div class="overlay"><h4>Nature &amp; Terrain</h4></div>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="comparison">
-      <div class="container">
-        <h2 class="section-title reveal">The Difference Aerial Makes</h2>
-        <p class="section-sub reveal">See how professional drone cinematography transforms perspective and presentation.</p>
-        <div class="comparison-grid reveal">
-          <article class="comparison-card">
-            <div class="comparison-media">
-              <span class="comparison-label">BEFORE</span>
-              <img src="portfolio/before.jpg" alt="Standard Ground Photo" loading="lazy" decoding="async">
-            </div>
-            <div class="comparison-caption">Standard ground-level photography with limited perspective.</div>
-          </article>
-          <article class="comparison-card">
-            <div class="comparison-media">
-              <span class="comparison-label accent">AFTER</span>
-              <img src="portfolio/after.jpg" alt="Professional Drone Shot" loading="lazy" decoding="async">
-            </div>
-            <div class="comparison-caption">Professional aerial imagery showcasing scale, layout, and surroundings.</div>
-          </article>
+    <section id="about">
+      <div class="container about-grid">
+        <figure class="about-photo reveal">
+          <img src="portfolio/Me_flying.jpg" alt="Hector flying his drone on the sand dunes at sunset" loading="lazy" decoding="async">
+        </figure>
+        <div>
+          <h2 class="section-title reveal">Hi, I'm Hector</h2>
+          <div class="about-card reveal">
+            <p>What started as a random idea while flying a drone in my garden has turned into a mission to capture the world from a different angle.</p>
+            <p>I'm a local pilot based in West Meon, and I've spent countless hours fine-tuning my eye for detail, so every client gets polished, professional results, whether it's a family home, a holiday let or a local business.</p>
+            <a class="btn" href="#booking">Work with me</a>
+          </div>
         </div>
       </div>
     </section>
@@ -238,56 +387,63 @@
     <section id="faq">
       <div class="container">
         <h2 class="section-title reveal">Frequently Asked Questions</h2>
-        <div class="about-card reveal">
-          <h3>Is drone flying legal in residential areas?</h3>
-          <p>Yes. All flights are conducted in full compliance with UK CAA regulations and local safety requirements.</p>
-          <h3>What happens if the weather is bad?</h3>
-          <p>If conditions are unsafe for flying, we reschedule at no extra cost.</p>
-          <h3>How long does editing take?</h3>
-          <p>Most projects are delivered within 48–72 hours.</p>
-          <h3>Do I need permission from neighbours?</h3>
-          <p>In most cases, no — but we always assess the site and advise if any additional permissions are required.</p>
+        <div class="about-card faq-list reveal">
+          <details>
+            <summary>Is drone flying legal in residential areas?</summary>
+            <p>Yes, within the rules. I hold a CAA Flyer ID, follow the UK Drone Code and check airspace restrictions before every flight. My drone is under 250g, the lightest and lowest-risk category.</p>
+          </details>
+          <details>
+            <summary>What happens if the weather is bad?</summary>
+            <p>If conditions are unsafe for flying, I'll reschedule at no extra cost.</p>
+          </details>
+          <details>
+            <summary>How long does editing take?</summary>
+            <p>Most projects are delivered within 48–72 hours.</p>
+          </details>
+          <details>
+            <summary>What about neighbours' privacy?</summary>
+            <p>I always assess the site first and keep the focus on your property. I avoid filming into neighbours' gardens or windows, and I'll blur anything personal before delivery.</p>
+          </details>
+          <details>
+            <summary>Which areas do you cover?</summary>
+            <p>West Meon, East Meon and the surrounding Meon Valley villages. Further afield? Just ask.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>I'll confirm the price before the shoot, and payment is due when your photos or video are delivered.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <section id="locations">
-      <div class="container">
-        <h2 class="section-title reveal">Areas We Cover</h2>
-        <p class="section-sub reveal">Providing aerial photography across West Meon, East Meon, and surrounding areas.</p>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title reveal">Our Story</h2>
-        <div class="about-card reveal">
-          <p>What started as a random idea while flying a drone in my garden has turned into a mission to capture the world from a different angle. I've spent countless hours fine-tuning my eye for detail to provide professional results for every client.</p>
-        </div>
-      </div>
-    </section>
 
     <section id="contact">
-      <div class="container">
-        <h2 class="section-title reveal">Get in Touch</h2>
-        <div class="contact-cta reveal">
-          <a href="sms:+447774862763">📱 Message: +44 7774862763</a>
-          <a href="mailto:ulphdroning@gmail.com">✉️ Email: ulphdroning@gmail.com</a>
+      <div class="container contact-wrap reveal">
+        <h2 class="section-title">Ready to see your place <em>from above?</em></h2>
+        <p class="section-sub">Text or email me with what you need, and I'll get back to you with a price, usually the same day.</p>
+        <p class="area-line">Covering West Meon, East Meon and the surrounding Meon Valley villages</p>
+        <div class="contact-cta">
+          <a class="btn" href="#booking">Book a Session</a>
+          <a href="sms:+447774862763" class="btn-ghost">Text 07774 862763</a>
+          <a href="mailto:ulphdroning@gmail.com" class="btn-ghost">ulphdroning@gmail.com</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <small>© <span id="year"></span> Hector's Droning Services</small>
-    <small>Aerials • Cinematic Footage</small>
+    <small>© <span id="year"></span> Hector's Droning Services · West Meon, Hampshire</small>
+    <small>Aerials • Cinematic Footage · <a href="https://forms.gle/5ruDbtT4cED2DevM8" target="_blank" rel="noopener">Send a suggestion</a></small>
   </footer>
 
-  <a class="suggestion-link" href="https://forms.gle/5ruDbtT4cED2DevM8" target="_blank" rel="noopener">Send a Suggestion</a>
+  <div class="mobile-bar" id="mobileBar">
+    <a class="btn" href="#booking">Book a Session</a>
+    <a class="btn btn-ghost" href="sms:+447774862763">Text me</a>
+  </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image preview">
     <button class="lb-close" id="lbClose" type="button" aria-label="Close image preview">✕</button>
-    <img id="lbImage" src="portfolio/DJI_0340.webp" alt="">
+    <img id="lbImage" src="" alt="">
   </div>
 
   <script>
@@ -295,12 +451,20 @@
     const navLinks = document.getElementById('navLinks');
     const nav = document.querySelector('.nav');
     const progress = document.querySelector('.scroll-progress');
+    const mobileBar = document.getElementById('mobileBar');
     const lightbox = document.getElementById('lightbox');
     const lbImage = document.getElementById('lbImage');
     const closeLightbox = document.getElementById('lbClose');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lastFocusedElement;
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    if (reduceMotion) {
+      const v = document.getElementById('heroVideo');
+      v.removeAttribute('autoplay');
+      v.pause();
+    }
 
     const closeMenu = () => {
       navLinks.classList.remove('show');
@@ -314,41 +478,65 @@
 
     navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
+    let ticking = false;
     const updateScrollUI = () => {
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollProgress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
       progress.style.transform = `scaleX(${Math.min(Math.max(scrollProgress, 0), 1)})`;
       nav.classList.toggle('is-scrolled', window.scrollY > 18);
+      mobileBar.classList.toggle('show', window.scrollY > window.innerHeight * 0.7);
+      ticking = false;
     };
 
     updateScrollUI();
-    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(updateScrollUI); ticking = true; }
+    }, { passive: true });
 
     const revealEls = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach((element) => revealObserver.observe(element));
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach((element) => revealObserver.observe(element));
+    } else {
+      revealEls.forEach((element) => element.classList.add('visible'));
+    }
 
+    // Before / after slider
+    const baSlider = document.getElementById('baSlider');
+    const baRange = document.getElementById('baRange');
+    const setPos = (v) => baSlider.style.setProperty('--pos', v + '%');
+    baRange.addEventListener('input', () => setPos(baRange.value));
+    setPos(50);
+
+    // Lightbox
     const hideLightbox = () => {
       lightbox.classList.remove('show');
+      document.body.style.overflow = '';
       if (lastFocusedElement) lastFocusedElement.focus();
     };
 
+    const openTile = (tile) => {
+      const image = tile.querySelector('img');
+      if (!image) return;
+      lastFocusedElement = document.activeElement;
+      lbImage.src = image.currentSrc || image.src;
+      lbImage.alt = image.alt;
+      lightbox.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      closeLightbox.focus();
+    };
+
     document.querySelectorAll('.tile').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        const image = tile.querySelector('img');
-        if (!image) return;
-        lastFocusedElement = document.activeElement;
-        lbImage.src = image.currentSrc || image.src;
-        lbImage.alt = image.alt;
-        lightbox.classList.add('show');
-        closeLightbox.focus();
+      tile.addEventListener('click', () => openTile(tile));
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTile(tile); }
       });
     });
 
@@ -369,11 +557,21 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Hector's Droning Services",
-    "areaServed": "Hampshire",
+    "description": "Drone photography and 4K aerial video in West Meon, East Meon and the Meon Valley.",
+    "image": "https://hecs-drone-services.netlify.app/portfolio/DJI_0254.JPG",
+    "logo": "https://hecs-drone-services.netlify.app/portfolio/logo.png",
+    "areaServed": ["West Meon", "East Meon", "Meon Valley", "Hampshire"],
     "telephone": "+447774862763",
     "email": "ulphdroning@gmail.com",
+    "priceRange": "££",
     "serviceType": "Drone Photography",
-    "url": "https://hecs-drone-services.netlify.app"
+    "url": "https://hecs-drone-services.netlify.app",
+    "review": {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Kim" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "We are delighted with the drone footage Hector created for our school. The quality was great, and he was professional and flexible throughout."
+    }
   }
   </script>
 </body>
