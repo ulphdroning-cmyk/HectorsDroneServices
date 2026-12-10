@@ -7,4 +7,24 @@
     <image:image><image:loc>https://hectorsdrones.dpdns.org/portfolio/DJI_0050.JPG</image:loc></image:image>
     <image:image><image:loc>https://hectorsdrones.dpdns.org/portfolio/DJI_0025.JPG</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://hectorsdrones.dpdns.org/privacy.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://hectorsdrones.dpdns.org/terms.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://hectorsdrones.dpdns.org/cancellations.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://hectorsdrones.dpdns.org/cookies.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://hectorsdrones.dpdns.org/accessibility.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
 </urlset>

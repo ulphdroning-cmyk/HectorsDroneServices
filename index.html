@@ -31,9 +31,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="portfolio/hero-poster.jpg" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
+  <script src="consent.js" defer></script>
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to main content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <nav class="nav" aria-label="Primary navigation">
@@ -56,7 +58,7 @@
         <a href="#booking" class="nav-cta">Book a Session</a>
         <div class="menu-extra">
           <a href="sms:+447449832203">Text 07449 832203</a>
-          <a href="https://www.instagram.com/hectors_drone_services/" target="_blank" rel="noopener">Instagram @hectors_drone_services</a>
+          <a href="https://www.instagram.com/hectors_drone_services/" target="_blank" rel="noopener">Instagram @hectors_drone_services<span class="sr-only"> (opens in a new tab)</span></a>
           <span>Drone photography · West Meon &amp; the Meon Valley</span>
         </div>
       </div>
@@ -68,18 +70,22 @@
       <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="portfolio/hero-poster.jpg" aria-hidden="true">
         <source src="drone-video.mp4" type="video/mp4">
       </video>
+      <button class="video-toggle" id="videoToggle" type="button" aria-pressed="false" aria-label="Pause background video">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
       <div class="hero-content">
         <h1 id="hero-title">
           <span class="hero-eyebrow">Drone photography<span class="hide-sm"> · West Meon &amp; the Meon Valley</span><span class="show-sm"> · Meon Valley</span></span>
           <span class="hero-headline">Discover a <em>new perspective</em></span>
         </h1>
-        <p class="lead">Aerial photos and 4K drone video for homes, holiday lets, farms and local businesses. Delivered in 48–72 hours.</p>
+        <p class="lead">Aerial photos and 4K drone video for homes, holiday lets, farms and local businesses. Usually delivered within 48–72 hours.</p>
         <div class="hero-actions">
           <a class="btn" href="#booking">Book a Session</a>
           <a class="btn btn-ghost" href="#portfolio">See my work</a>
         </div>
         <p class="hero-price"><span class="nw">Drone photos from <strong>£40</strong></span> · <span class="nw">Websites from <strong>£699</strong></span></p>
-        <a class="hero-proof" href="#reviews"><span class="stars">★★★★★</span> “Professional and flexible… we would highly recommend his services.” <em>– Meonstoke Primary School</em></a>
+        <a class="hero-proof" href="#reviews">“Professional and flexible… we would highly recommend his services.” <em>– Kim, Meonstoke Primary School</em></a>
       </div>
       <a class="scroll-cue" href="#trust" aria-label="Scroll down"><span></span></a>
     </section>
@@ -89,7 +95,7 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>CAA Flyer ID pilot</li>
         <!-- Once you have insurance: remove the comment markers from the start and end of the next line to show "Fully insured" -->
         <!-- <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/></svg>Fully insured</li> -->
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>48–72 hour delivery</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Usually delivered in 48–72 hours</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2"/></svg>4K, colour-graded</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>Free weather reschedule</li>
       </ul>
@@ -137,21 +143,21 @@
         <h2 class="section-title reveal">Portfolio</h2>
         <p class="section-sub reveal">Recent shots from around the Meon Valley and beyond. Tap any photo to see it full size.</p>
         <div class="portfolio-grid">
-          <figure class="tile col-8 reveal" tabindex="0">
+          <figure class="tile col-8 reveal" tabindex="0" role="button" aria-label="View larger photo: House Aerials">
             <img src="portfolio/DJI_0254.JPG" width="2000" height="1125" alt="Drone photo of a stone and timber house and gardens in Hampshire" loading="lazy" decoding="async">
-            <div class="overlay"><h4>House Aerials</h4><span>Property</span></div>
+            <div class="overlay"><h3>House Aerials</h3><span>Property</span></div>
           </figure>
-          <figure class="tile col-4 reveal" tabindex="0">
+          <figure class="tile col-4 reveal" tabindex="0" role="button" aria-label="View larger photo: Estate &amp; Grounds">
             <img src="portfolio/DJI_0050.JPG" width="2000" height="1125" alt="Aerial view of Meon Valley houses around a sweeping gravel drive" loading="lazy" decoding="async">
-            <div class="overlay"><h4>Estate &amp; Grounds</h4><span>Property</span></div>
+            <div class="overlay"><h3>Estate &amp; Grounds</h3><span>Property</span></div>
           </figure>
-          <figure class="tile col-6 reveal" tabindex="0">
+          <figure class="tile col-6 reveal" tabindex="0" role="button" aria-label="View larger photo: Gardens &amp; Land">
             <img src="portfolio/DJI_0025.JPG" width="2000" height="1125" alt="Overhead drone view of a large lawn and garden" loading="lazy" decoding="async">
-            <div class="overlay"><h4>Gardens &amp; Land</h4><span>Land</span></div>
+            <div class="overlay"><h3>Gardens &amp; Land</h3><span>Land</span></div>
           </figure>
-          <figure class="tile col-6 reveal" tabindex="0">
+          <figure class="tile col-6 reveal" tabindex="0" role="button" aria-label="View larger photo: Roof &amp; Solar">
             <img src="portfolio/DJI_0340.webp" width="2048" height="1152" alt="Close aerial view of a roof ridge with solar panels" loading="lazy" decoding="async">
-            <div class="overlay"><h4>Roof &amp; Solar</h4><span>Roofs</span></div>
+            <div class="overlay"><h3>Roof &amp; Solar</h3><span>Roofs</span></div>
           </figure>
         </div>
       </div>
@@ -176,7 +182,7 @@
           <li class="step reveal">
             <span class="step-num">03</span>
             <h3>Edited &amp; delivered</h3>
-            <p>Edited photos and colour-graded video land in your inbox within 48–72 hours, ready to use.</p>
+            <p>Edited photos and colour-graded video usually land in your inbox within 48–72 hours, ready to use.</p>
           </li>
         </ol>
         <div class="section-cta reveal"><a class="btn" href="#booking">Book a Session</a><span>Photo packages from £40</span></div>
@@ -216,7 +222,7 @@
     <section id="pricing">
       <div class="container">
         <h2 class="section-title reveal">Pricing</h2>
-        <p class="section-sub reveal">Simple, upfront prices. No hidden extras, and free rescheduling if the weather's bad.</p>
+        <p class="section-sub reveal">Simple, upfront prices. I'll confirm your exact price in writing before any work starts, and rescheduling for bad weather is free. See my <a href="terms.html">terms</a>.</p>
         <div class="services">
           <article class="service price-card reveal">
             <h3>Photo Package</h3>
@@ -272,7 +278,7 @@
             </div>
             <div class="web-meta">
               <div><h3>Table #3</h3><p>Website for a women's networking circle</p></div>
-              <span class="web-link">Visit site ↗</span>
+              <span class="web-link">Visit site ↗<span class="sr-only"> (opens in a new tab)</span></span>
             </div>
           </a>
 
@@ -302,7 +308,6 @@
       <div class="container">
         <h2 class="section-title reveal">What Clients Say</h2>
         <figure class="testimonial reveal">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote>
             <p>“We are delighted with the drone footage Hector created for our school. The quality was great, and he was professional and flexible throughout, happily accommodating our requested changes and adding audio to the final video. We are really pleased with the footage and offered fantastic value for money. We would highly recommend his services.”</p>
           </blockquote>
@@ -312,7 +317,7 @@
           </figcaption>
         </figure>
         <!-- To add another review: copy the <figure class="testimonial"> ... </figure> block above and change the words and name -->
-        <div class="section-cta reveal"><a class="btn" href="#booking">Book a Session</a><span>Join happy clients across the Meon Valley</span></div>
+        <div class="section-cta reveal"><a class="btn" href="#booking">Book a Session</a><span>Booking takes about a minute</span></div>
       </div>
     </section>
 
@@ -321,7 +326,16 @@
         <h2 class="section-title reveal">Reserve Your Session</h2>
         <p class="section-sub reveal">Pick a time that suits you. After booking, you'll get a confirmation email asking for the full address and any access details.</p>
         <div class="booking-card reveal">
-          <div class="cal-loading" id="calLoading" aria-hidden="true"><span></span>Loading available dates…</div>
+          <div class="cal-gate" id="calGate">
+            <h3>See my available dates</h3>
+            <p>The booking calendar is provided by Cal.com. It only loads if you allow it, because it may store data on your device.</p>
+            <div class="cal-gate-actions">
+              <button type="button" class="btn" id="calAllow">Allow and show calendar</button>
+              <a class="btn btn-ghost" href="https://cal.eu/hectors-drone-services/30min" target="_blank" rel="noopener">Book on Cal.com instead<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+            <p class="cal-gate-small">You can change this at any time in <button type="button" class="linklike" data-cookie-settings>cookie settings</button>.</p>
+          </div>
+          <div class="cal-loading" id="calLoading" aria-hidden="true" hidden><span></span>Loading available dates…</div>
           <div class="cal-embed" id="my-cal-inline-30min"></div>
           <script>
             window.loadCalEmbed = function () {
@@ -365,7 +379,8 @@
             };
           </script>
         </div>
-        <p class="pricing-note reveal">Calendar not showing? <a href="https://cal.eu/hectors-drone-services/30min" target="_blank" rel="noopener">Open the booking page</a>. Prefer to chat first? <a href="#contact">Text or email me</a> and I'll usually reply the same day.</p>
+        <p class="pricing-note reveal">Calendar not showing? <a href="https://cal.eu/hectors-drone-services/30min" target="_blank" rel="noopener">Open the booking page<span class="sr-only"> (opens in a new tab)</span></a>. Prefer to chat first? <a href="#contact">Text or email me</a> and I'll usually reply the same day.</p>
+        <p class="booking-legal reveal">When you book, Cal.com handles your name, email address and booking details on my behalf. See my <a href="privacy.html">privacy policy</a> for how your information is used, and <a href="cancellations.html">cancellations and refunds</a> for your right to cancel. Booking a time doesn't commit you to anything until I've confirmed the job and the price with you.</p>
       </div>
     </section>
 
@@ -415,7 +430,7 @@
           </details>
           <details>
             <summary>How do I pay?</summary>
-            <p>I'll confirm the price before the shoot, and payment is due when your photos or video are delivered.</p>
+            <p>I'll confirm the price before the shoot, and payment is due when your photos or video are delivered. Full details are in my <a href="terms.html">terms and conditions</a>.</p>
           </details>
         </div>
       </div>
@@ -439,7 +454,7 @@
       <div class="container contact-wrap reveal">
         <h2 class="section-title">Ready to see your place <em>from above?</em></h2>
         <p class="section-sub">Text or email me with what you need, and I'll get back to you with a price, usually the same day.</p>
-        <p class="area-line"><a href="https://www.instagram.com/hectors_drone_services/" target="_blank" rel="noopener">See more on Instagram ↗</a></p>
+        <p class="area-line"><a href="https://www.instagram.com/hectors_drone_services/" target="_blank" rel="noopener">See more on Instagram ↗<span class="sr-only"> (opens in a new tab)</span></a></p>
         <p class="area-line">Covering West Meon, East Meon and the surrounding Meon Valley villages</p>
         <div class="contact-cta">
           <a class="btn" href="#booking">Book a Session</a>
@@ -450,9 +465,19 @@
     </section>
   </main>
 
-  <footer>
-    <small>© <span id="year"></span> Hector's Droning Services · West Meon, Hampshire</small>
-    <small><a href="https://www.instagram.com/hectors_drone_services/" target="_blank" rel="noopener">Instagram</a> · <a href="https://forms.gle/5ruDbtT4cED2DevM8" target="_blank" rel="noopener">Send a suggestion</a></small>
+  <footer class="site-footer">
+    <nav class="legal-links" aria-label="Legal and policies">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms and conditions</a>
+      <a href="cancellations.html">Cancellations and refunds</a>
+      <a href="cookies.html">Cookie policy</a>
+      <a href="accessibility.html">Accessibility</a>
+      <button type="button" class="linklike" data-cookie-settings>Cookie settings</button>
+    </nav>
+    <div class="footer-meta">
+      <small>© <span id="year"></span> Hector's Droning Services · <mark class="todo">[Owner's name]</mark> trading as Hector's Droning Services · <mark class="todo">[Business address]</mark></small>
+      <small><a href="https://www.instagram.com/hectors_drone_services/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://forms.gle/5ruDbtT4cED2DevM8" target="_blank" rel="noopener">Send a suggestion (Google Form<span class="sr-only"> (opens in a new tab)</span>)</a></small>
+    </div>
   </footer>
 
   <div class="mobile-bar" id="mobileBar">
@@ -493,6 +518,7 @@
       document.documentElement.classList.toggle('no-scroll', open && isMobile());
       menuToggle.setAttribute('aria-expanded', String(open));
       menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open && isMobile()) { const first = navLinks.querySelector('a'); if (first) setTimeout(() => first.focus(), 350); }
     };
     const closeMenu = () => setMenu(false);
 
@@ -514,27 +540,50 @@
     }));
     window.addEventListener('resize', () => { if (!isMobile()) closeMenu(); });
 
-    // Hide the loading message once the calendar appears; if it can't load, show the direct link
+    // Booking calendar: loads only after the visitor allows Cal.com (see consent.js)
     const calBox = document.getElementById('my-cal-inline-30min');
     const calLoading = document.getElementById('calLoading');
-    new MutationObserver((m, obs) => {
-      if (calBox.querySelector('iframe')) { setTimeout(() => calLoading.classList.add('done'), 900); obs.disconnect(); }
-    }).observe(calBox, { childList: true, subtree: true });
+    const calGate = document.getElementById('calGate');
     const calFallback = () => {
       if (calBox.querySelector('iframe')) return;
-      calLoading.innerHTML = 'The calendar couldn\u2019t load here. <a href="https://cal.eu/hectors-drone-services/30min" target="_blank" rel="noopener">Open the booking page</a>';
+      calLoading.innerHTML = 'The calendar couldn\u2019t load here. <a href="https://cal.eu/hectors-drone-services/30min" target="_blank" rel="noopener">Open the booking page<span class="sr-only"> (opens in a new tab)</span></a>';
       calLoading.classList.add('failed');
     };
+    const startCalendar = () => {
+      if (window.__calLoaded) return;
+      calGate.hidden = true;
+      calLoading.hidden = false;
+      window.loadCalEmbed();
+      new MutationObserver((m, obs) => {
+        if (calBox.querySelector('iframe')) { setTimeout(() => calLoading.classList.add('done'), 900); obs.disconnect(); }
+      }).observe(calBox, { childList: true, subtree: true });
+      setTimeout(calFallback, 10000);
+    };
+    const maybeStartCalendar = () => {
+      if (window.hdsConsent && window.hdsConsent.allows('functional')) startCalendar();
+    };
+    document.getElementById('calAllow').addEventListener('click', () => {
+      if (window.hdsConsent) window.hdsConsent.set(true);
+      startCalendar();
+    });
+    window.addEventListener('load', () => {
+      maybeStartCalendar();
+      if (window.hdsConsent) window.hdsConsent.onChange(maybeStartCalendar);
+    });
 
-    // Load the booking calendar only when it's about to be seen (faster first load)
-    const bookingEl = document.getElementById('booking');
-    if ('IntersectionObserver' in window) {
-      const calObs = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) { window.loadCalEmbed(); calObs.disconnect(); setTimeout(calFallback, 10000); }
-      }, { rootMargin: '900px 0px' });
-      calObs.observe(bookingEl);
-    } else { window.loadCalEmbed(); }
-    document.querySelectorAll('a[href="#booking"]').forEach((el) => el.addEventListener('click', () => window.loadCalEmbed()));
+    // Background video pause / play (WCAG 2.2.2)
+    const heroVideo = document.getElementById('heroVideo');
+    const videoToggle = document.getElementById('videoToggle');
+    const setVideoState = (paused) => {
+      videoToggle.setAttribute('aria-pressed', String(paused));
+      videoToggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+      videoToggle.classList.toggle('is-paused', paused);
+    };
+    videoToggle.addEventListener('click', () => {
+      if (heroVideo.paused) { heroVideo.play().catch(() => {}); setVideoState(false); }
+      else { heroVideo.pause(); setVideoState(true); }
+    });
+    if (reduceMotion) setVideoState(true);
 
     let ticking = false;
     const updateScrollUI = () => {
@@ -542,7 +591,10 @@
       const scrollProgress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
       progress.style.transform = `scaleX(${Math.min(Math.max(scrollProgress, 0), 1)})`;
       nav.classList.toggle('is-scrolled', window.scrollY > 18);
-      mobileBar.classList.toggle('show', window.scrollY > window.innerHeight * 0.7);
+      const barShown = window.scrollY > window.innerHeight * 0.7;
+      mobileBar.classList.toggle('show', barShown);
+      if (barShown) { mobileBar.removeAttribute('inert'); mobileBar.removeAttribute('aria-hidden'); }
+      else { mobileBar.setAttribute('inert', ''); mobileBar.setAttribute('aria-hidden', 'true'); }
       ticking = false;
     };
 
@@ -598,7 +650,7 @@
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        closeMenu();
+        if (navLinks.classList.contains('show')) { closeMenu(); menuToggle.focus(); }
         if (lightbox.classList.contains('show')) hideLightbox();
       }
     });
@@ -725,11 +777,6 @@
         "author": {
           "@type": "Person",
           "name": "Kim"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
         },
         "reviewBody": "We are delighted with the drone footage Hector created for our school. The quality was great, and he was professional and flexible throughout."
       },
