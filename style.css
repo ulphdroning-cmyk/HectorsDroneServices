@@ -1802,3 +1802,18 @@ html.cc-open, html.cc-open body { overflow: hidden; }
   .legal table.stack td::before { content: attr(data-l); display: block; margin-bottom: 2px; color: var(--muted); font-size: .78rem; font-weight: 600; }
   .legal th, .legal td { overflow-wrap: anywhere; }
 }
+
+/* ---------- v11: service pages (reuse legal layout) ---------- */
+.crumbs { margin-bottom: 22px; color: var(--muted); font-size: .9rem; }
+.crumbs a { color: var(--ink-2); font-weight: 600; }
+.service-lead { font-size: 1.12rem !important; line-height: 1.6; }
+.service-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+.service-cta .btn { text-decoration: none; }
+.legal .service-cta a.btn { color: #fff; }
+.legal .service-cta a.btn-ghost { color: var(--ink); }
+.service-figure { margin: 28px 0 8px; overflow: hidden; border-radius: 18px; background: var(--soft); }
+.service-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.service-end { margin-top: 40px; margin-bottom: 24px; }
+.service-end .service-cta { margin-bottom: 0; }
+.site-footer .legal-links + .legal-links { margin-top: -4px; }
+@media (max-width: 520px) { .service-cta .btn { width: 100%; } }

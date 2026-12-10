@@ -2,10 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hectorsdrones.dpdns.org/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://hectorsdrones.dpdns.org/portfolio/DJI_0254.JPG</image:loc></image:image>
     <image:image><image:loc>https://hectorsdrones.dpdns.org/portfolio/DJI_0050.JPG</image:loc></image:image>
     <image:image><image:loc>https://hectorsdrones.dpdns.org/portfolio/DJI_0025.JPG</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hectorsdrones.dpdns.org/drone-photography-hampshire.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://hectorsdrones.dpdns.org/portfolio/DJI_0254.JPG</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hectorsdrones.dpdns.org/property-drone-photography.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://hectorsdrones.dpdns.org/portfolio/DJI_0050.JPG</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hectorsdrones.dpdns.org/roof-drone-photos.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://hectorsdrones.dpdns.org/portfolio/DJI_0340.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hectorsdrones.dpdns.org/website-design-meon-valley.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://hectorsdrones.dpdns.org/portfolio/table3.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hectorsdrones.dpdns.org/privacy.html</loc>
