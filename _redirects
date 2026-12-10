@@ -1,0 +1,3 @@
+# Send the old Netlify address to the real domain so Google drops the duplicate
+https://hecs-drone-services.netlify.app/* https://hectorsdrones.dpdns.org/:splat 301!
+http://hecs-drone-services.netlify.app/* https://hectorsdrones.dpdns.org/:splat 301!
