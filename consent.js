@@ -1,5 +1,5 @@
 /*
-  Cookie & storage consent for Hector's Droning Services.
+  Cookie & storage consent for Hector's Drone Services.
   - Nothing non-essential loads until the visitor allows it.
   - The only optional third-party feature is the Cal.com booking calendar ("functional").
   - No analytics or advertising tools are used on this site.
