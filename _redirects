@@ -1,3 +1,5 @@
+# Let Google's ownership check load on the old address (needed for Search Console's change of address tool)
+https://hecs-drone-services.netlify.app/googlee5adbe7d20fdcfc3.html /googlee5adbe7d20fdcfc3.html 200!
 # Send the old Netlify address to the real domain so Google drops the duplicate
 https://hecs-drone-services.netlify.app/* https://hectorsdrones.dpdns.org/:splat 301!
 http://hecs-drone-services.netlify.app/* https://hectorsdrones.dpdns.org/:splat 301!
