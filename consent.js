@@ -1,13 +1,17 @@
 /*
   Cookie & storage consent for Hector's Drone Services.
   - Nothing non-essential loads until the visitor allows it.
-  - The only optional third-party feature is the Cal.com booking calendar ("functional").
-  - No analytics or advertising tools are used on this site.
+  - Optional features: the Cal.com booking calendar ("functional") and
+    Microsoft Clarity visit analytics ("analytics"). No advertising tools are used.
+  - Clarity only loads after the visitor allows analytics, and is told to delete
+    its cookies if they change their mind.
   - The visitor's choice is stored in localStorage under "hds_consent" (strictly necessary).
 */
 (function () {
   var KEY = 'hds_consent';
-  var VERSION = 1;
+  var VERSION = 2; // v2 added the analytics choice, so everyone is asked again
+  // Microsoft Clarity project ID (from clarity.microsoft.com > Settings > Setup). Leave empty to switch Clarity off.
+  var CLARITY_ID = 'zsffsila90';
   var MAX_AGE_DAYS = 365;
   var listeners = [];
 
@@ -24,10 +28,31 @@
 
   var state = read();
 
-  function save(functional) {
-    state = { v: VERSION, t: Date.now(), functional: !!functional };
+  /* ---------- Microsoft Clarity (analytics) ---------- */
+  var clarityLoaded = false;
+  function applyAnalytics() {
+    if (!CLARITY_ID) return;
+    var ok = !!(state && state.analytics);
+    if (ok && !clarityLoaded) {
+      clarityLoaded = true;
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', CLARITY_ID);
+    }
+    if (window.clarity) {
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: ok ? 'granted' : 'denied' });
+      if (!ok) window.clarity('consent', false);
+    }
+  }
+
+  function save(functional, analytics) {
+    if (typeof analytics === 'undefined') analytics = !!(state && state.analytics);
+    state = { v: VERSION, t: Date.now(), functional: !!functional, analytics: !!analytics };
     try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked: choice lasts for this visit */ }
     listeners.forEach(function (fn) { try { fn(state); } catch (e) {} });
+    applyAnalytics();
     hideBanner();
   }
 
@@ -52,8 +77,8 @@
     banner = el(
       '<section class="cc-banner" role="region" aria-label="Cookie choices">' +
         '<div class="cc-inner">' +
-          '<p class="cc-text"><strong>Your choice about cookies.</strong> This site doesn’t use analytics or advertising cookies. ' +
-          'The booking calendar is provided by Cal.com and only loads if you allow it, because it may store data on your device. ' +
+          '<p class="cc-text"><strong>Your choice about cookies.</strong> With your permission, I use Microsoft Clarity to see how people use this site so I can improve it, ' +
+          'and the booking calendar from Cal.com, which may store data on your device. Neither loads unless you allow it. No advertising cookies. ' +
           '<a href="cookies.html">Cookie policy</a> · <a href="privacy.html">Privacy policy</a></p>' +
           '<div class="cc-actions">' +
             '<button type="button" class="cc-btn cc-ghost" data-cc="manage">Manage choices</button>' +
@@ -65,8 +90,8 @@
     );
     banner.addEventListener('click', function (e) {
       var a = e.target.getAttribute && e.target.getAttribute('data-cc');
-      if (a === 'accept') save(true);
-      if (a === 'reject') save(false);
+      if (a === 'accept') save(true, true);
+      if (a === 'reject') save(false, false);
       if (a === 'manage') openDialog();
     });
     document.body.appendChild(banner);
@@ -92,7 +117,11 @@
             '<label class="cc-switch"><input type="checkbox" id="cc-functional" aria-labelledby="cc-fn-label" aria-describedby="cc-fn-desc"><span aria-hidden="true"></span></label>' +
           '</div>' +
           '<div class="cc-row">' +
-            '<div><h3>Analytics and advertising</h3><p>Not used on this website.</p></div>' +
+            '<div><h3 id="cc-an-label">Visit analytics (Microsoft Clarity)</h3><p id="cc-an-desc">Records how visitors scroll, tap and move around the site, and which pages they visit, so I can see what’s confusing and fix it. Text you type is hidden. Microsoft stores this for up to 30 days and sets cookies such as _clck and _clsk.</p></div>' +
+            '<label class="cc-switch"><input type="checkbox" id="cc-analytics" aria-labelledby="cc-an-label" aria-describedby="cc-an-desc"><span aria-hidden="true"></span></label>' +
+          '</div>' +
+          '<div class="cc-row">' +
+            '<div><h3>Advertising</h3><p>Not used on this website.</p></div>' +
             '<span class="cc-always">Not used</span>' +
           '</div>' +
           '<div class="cc-actions">' +
@@ -105,9 +134,9 @@
     );
     dialog.addEventListener('click', function (e) {
       var a = e.target.getAttribute && e.target.getAttribute('data-cc');
-      if (a === 'accept') { save(true); closeDialog(); }
-      if (a === 'reject') { save(false); closeDialog(); }
-      if (a === 'save') { save(dialog.querySelector('#cc-functional').checked); closeDialog(); }
+      if (a === 'accept') { save(true, true); closeDialog(); }
+      if (a === 'reject') { save(false, false); closeDialog(); }
+      if (a === 'save') { save(dialog.querySelector('#cc-functional').checked, dialog.querySelector('#cc-analytics').checked); closeDialog(); }
       if (e.target === dialog) closeDialog();
     });
     dialog.addEventListener('keydown', function (e) {
@@ -126,6 +155,7 @@
     if (!dialog) buildDialog();
     lastFocus = document.activeElement;
     dialog.querySelector('#cc-functional').checked = !!(state && state.functional);
+    dialog.querySelector('#cc-analytics').checked = !!(state && state.analytics);
     dialog.hidden = false;
     document.documentElement.classList.add('cc-open');
     dialog.querySelector('#cc-functional').focus();
@@ -143,6 +173,7 @@
       b.addEventListener('click', function (e) { e.preventDefault(); openDialog(); });
     });
     if (!state) buildBanner();
+    applyAnalytics();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
