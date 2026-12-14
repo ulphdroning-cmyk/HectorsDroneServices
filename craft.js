@@ -68,8 +68,8 @@
     });
     wrap.appendChild(sr);
     wrap.appendChild(vis);
-    textNode.parentNode.replaceChild(document.createTextNode(' '), textNode);
-    p.appendChild(wrap);
+    textNode.parentNode.insertBefore(document.createTextNode(' '), textNode);
+    textNode.parentNode.replaceChild(wrap, textNode);
     p.classList.add('pop');
   });
 
@@ -90,7 +90,7 @@
   var arrowSvg = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
     '<path class="arr-stem" d="M2.5 8h10"/><path class="arr-head" d="M8.5 3.5 13 8l-4.5 4.5"/></svg>';
   document.querySelectorAll('main a.btn').forEach(function (a) {
-    if (a.querySelector('.arr') || a.closest('.cal-gate')) return;
+    if (a.querySelector('.arr') || a.closest('.cal-gate') || a.closest('.web-offer-more')) return;
     a.insertAdjacentHTML('beforeend', arrowSvg);
     a.classList.add('has-arr');
   });

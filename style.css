@@ -1996,3 +1996,53 @@ html.cc-open, html.cc-open body { overflow: hidden; }
 .price-card .price .num .sr-only, .web-offer .price .num .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .price-card .price span.num, .price-card .price span.num span,
 .web-offer .price span.num, .web-offer .price span.num span { margin: 0; color: inherit; font: inherit; }
+
+
+/* v13 — website set price + "Need more?" contact box */
+.web-offer .price .price-tag {
+  display: inline-block;
+  margin: 0 0 0 10px;
+  padding: 5px 12px;
+  border: 1px solid rgba(231,201,143,.45);
+  border-radius: 999px;
+  color: #e7c98f;
+  background: rgba(231,201,143,.1);
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+.web-offer-more {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+.web-offer-more p { margin: 0; color: rgba(255,255,255,.72); font-size: .92rem; }
+.web-offer-more .web-offer-more-title { margin-bottom: 4px; color: #fff; font-size: 1.02rem; font-weight: 600; }
+.web-offer-contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 14px; }
+.web-offer-contact a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 14px;
+  color: #fff;
+  background: rgba(255,255,255,.05);
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.web-offer-contact a:hover { border-color: rgba(231,201,143,.6); background: rgba(231,201,143,.1); transform: translateY(-1px); }
+.web-offer-contact a:focus-visible { outline: 2px solid #e7c98f; outline-offset: 2px; }
+.web-offer-contact svg {
+  width: 36px; height: 36px; flex: none; padding: 8px;
+  border-radius: 10px; background: rgba(231,201,143,.16);
+  fill: none; stroke: #e7c98f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.web-offer-contact span { display: grid; min-width: 0; }
+.web-offer-contact strong { font-size: .95rem; font-weight: 600; }
+.web-offer-contact small { overflow: hidden; color: rgba(255,255,255,.6); font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .web-offer-contact a:hover { transform: none; } }
