@@ -114,7 +114,7 @@ h3, h4 { font-family: var(--sans); font-weight: 600; letter-spacing: -.01em; lin
   object-fit: cover;
   border: 0;
   border-radius: 50%;
-  background: #fff;
+  background: #141416;
   box-shadow: none;
   outline: 0;
 }
@@ -1372,7 +1372,7 @@ html.no-scroll, html.no-scroll body { overflow: hidden; }
 .tile img, .ba-slider img, .about-photo img, .browser-screen img { height: 100%; }
 .booking-card { contain: layout paint; }
 img { background: var(--soft); }
-.nav-brand img { background: #fff; }
+.nav-brand img { background: #141416; }
 
 @media (max-width: 760px) {
   .areas-grid { grid-template-columns: 1fr; }
@@ -1464,7 +1464,7 @@ img { background: var(--soft); }
 
 /* Logo: blend its white background into light backgrounds so no edge shows */
 .nav.is-scrolled .nav-brand img,
-.nav.menu-open .nav-brand img { mix-blend-mode: multiply; }
+.nav.menu-open .nav-brand img { mix-blend-mode: normal; }
 @media (min-width: 981px) {
   .web-card .browser { display: flex; flex: 1; flex-direction: column; }
   .web-card .browser-screen { flex: 1; aspect-ratio: auto; min-height: 280px; }
