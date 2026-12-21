@@ -30,9 +30,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="portfolio/hero-poster.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=14">
   <script src="consent.js" defer></script>
   <script src="craft.js" defer></script>
+  <script src="glass.js" defer></script>
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
@@ -48,6 +49,7 @@
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
         <span class="bar bar-1"></span><span class="bar bar-2"></span>
       </button>
+      <div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
       <div class="nav-links" id="navLinks">
         <a href="#services">Services</a>
         <a href="#portfolio">Portfolio</a>
@@ -474,10 +476,14 @@
     </div>
   </footer>
 
-  <div class="mobile-bar" id="mobileBar">
-    <a class="btn" href="#booking">Book a Session</a>
-    <a class="btn btn-ghost" href="sms:+447449832203">Text me</a>
-  </div>
+  <nav class="mobile-bar tabbar" id="mobileBar" aria-label="Quick links">
+    <span class="tab-pill" aria-hidden="true"></span>
+    <a class="tab" href="#portfolio" data-sec="portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>Work</a>
+    <a class="tab" href="#pricing" data-sec="pricing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="8" cy="8" r="1.5"/></svg>Prices</a>
+    <a class="tab" href="#websites" data-sec="websites"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M6.5 6.5h.01M9 6.5h.01"/></svg>Websites</a>
+    <a class="tab" href="sms:+447449832203"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Text</a>
+    <a class="tab tab-book" href="#booking" data-sec="booking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</a>
+  </nav>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image preview">
     <button class="lb-close" id="lbClose" type="button" aria-label="Close image preview">✕</button>
@@ -517,6 +523,7 @@
     const closeMenu = () => setMenu(false);
 
     menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('show')));
+    document.getElementById('menuScrim').addEventListener('click', closeMenu);
     navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
       const wasOpen = navLinks.classList.contains('show');

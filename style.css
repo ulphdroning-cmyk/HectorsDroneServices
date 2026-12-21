@@ -2046,3 +2046,163 @@ html.cc-open, html.cc-open body { overflow: hidden; }
 .web-offer-contact strong { font-size: .95rem; font-weight: 600; }
 .web-offer-contact small { overflow: hidden; color: rgba(255,255,255,.6); font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .web-offer-contact a:hover { transform: none; } }
+
+/* =========================================================
+   v14 — Liquid glass: frosted slide-over menu,
+   bending glass tab bar, stretchy highlights
+   ========================================================= */
+
+/* 1. Frosted glass menu that slides over the page (mobile + tablet) */
+.menu-scrim { display: none; }
+
+@media (max-width: 1100px) {
+  .menu-scrim {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    background: rgba(10,10,12,.38);
+    transition: opacity .45s ease, visibility 0s linear .45s;
+  }
+  .nav.menu-open .menu-scrim { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+  .nav.menu-open .nav-brand { opacity: 0; pointer-events: none; }
+  .nav.menu-open::before { opacity: 0 !important; }
+  .nav.menu-open .menu-toggle { color: var(--ink); border-color: rgba(17,18,20,.25); background: rgba(255,255,255,.5); }
+
+  .nav-links {
+    inset: 10px 10px 10px auto;
+    width: min(86vw, 400px);
+    padding: calc(var(--nav-height) + 6px) 28px calc(28px + env(safe-area-inset-bottom));
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 28px;
+    background: linear-gradient(160deg, rgba(255,255,255,.78), rgba(251,250,247,.58));
+    box-shadow: 0 30px 70px -20px rgba(10,10,12,.45), inset 0 1px 0 rgba(255,255,255,.9);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    backdrop-filter: blur(28px) saturate(1.8);
+    clip-path: none;
+    transform: translateX(calc(100% + 24px));
+    transition: transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s linear .55s;
+  }
+  .nav-links.show {
+    clip-path: none;
+    transform: none;
+    transition: transform .6s cubic-bezier(.16,1,.3,1), visibility 0s;
+  }
+  .nav-links::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,.55), transparent 55%);
+  }
+  .nav-links > a { position: relative; font-size: clamp(1.9rem, 8vw, 2.5rem); transform: translateX(28px); }
+  .nav-links.show > a { transform: none; }
+  .menu-extra { position: relative; border-top-color: rgba(17,18,20,.12); }
+}
+
+/* 2. Glass tab bar that bends where your thumb taps */
+.tabbar {
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 12px;
+  align-items: stretch;
+  gap: 0;
+  height: 66px;
+  padding: 6px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 33px;
+  background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(246,243,237,.58));
+  box-shadow: 0 18px 40px -14px rgba(10,10,12,.35), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(17,18,20,.05);
+  -webkit-backdrop-filter: blur(22px) saturate(1.9);
+  backdrop-filter: blur(22px) saturate(1.9);
+  transform: translateY(calc(100% + 40px));
+  transform-origin: var(--bx, 50%) 50%;
+  transition: transform .5s cubic-bezier(.34,1.56,.64,1);
+  overflow: hidden;
+  --bx: 50%;
+}
+.tabbar.show { transform: none; }
+.tabbar.show.pressing { transform: scale(1.025, .955); transition: transform .14s ease-out; }
+.tabbar::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(90px 60px at var(--bx) 50%, rgba(255,255,255,.95), transparent 70%);
+  transition: opacity .4s ease;
+}
+.tabbar.pressing::after { opacity: 1; transition: opacity .08s ease; }
+
+.tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  border-radius: 27px;
+  color: var(--ink-2);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .45s cubic-bezier(.34,1.56,.64,1), color .25s ease;
+}
+.tab svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tab.is-pressed { transform: scale(1.14) translateY(-3px); transition: transform .12s ease-out; }
+.tab.is-near { transform: scale(1.05); transition: transform .12s ease-out; }
+.tab[aria-current="true"] { color: var(--ink); }
+.tab-book { flex: 1.15; margin-left: 4px; color: #fff; background: var(--ink); box-shadow: 0 6px 16px -6px rgba(17,18,20,.6); }
+.tab-book[aria-current="true"] { color: #fff; }
+.tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+/* 3. Stretchy highlight: stretches to the next tab, then snaps */
+.tab-pill, .nav-pill {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.tab-pill {
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  right: 80%;
+  border-radius: 27px;
+  background: rgba(17,18,20,.075);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(17,18,20,.04);
+}
+.tab-pill.on, .nav-pill.on { opacity: 1; }
+.tab-pill.stretching, .nav-pill.stretching { transform: scaleY(.86); }
+
+@media (min-width: 1101px) {
+  .nav-links { position: relative; }
+  .nav-links > a:not(.nav-cta) { z-index: 1; padding: 8px 12px; margin: 0 -12px; }
+  .nav-links > a:not(.nav-cta)::after { display: none; }
+  .nav-pill {
+    top: 50%;
+    height: 36px;
+    margin-top: -18px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .nav.is-scrolled .nav-pill { background: rgba(17,18,20,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(17,18,20,.05); }
+}
+@media (max-width: 1100px) { .nav-pill { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links, .nav-links.show, .tabbar, .tab, .tab-pill, .nav-pill { transition: none !important; }
+  .tab.is-pressed, .tab.is-near, .tabbar.show.pressing { transform: none; }
+}
