@@ -2206,3 +2206,7 @@ html.cc-open, html.cc-open body { overflow: hidden; }
   .nav-links, .nav-links.show, .tabbar, .tab, .tab-pill, .nav-pill { transition: none !important; }
   .tab.is-pressed, .tab.is-near, .tabbar.show.pressing { transform: none; }
 }
+
+/* v15 — two website projects stacked beside the offer */
+.web-work { display: grid; gap: 22px; align-content: start; }
+.browser-screen.acacia { background: #b9c9c4; }
