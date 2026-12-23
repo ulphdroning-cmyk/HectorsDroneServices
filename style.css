@@ -2210,3 +2210,7 @@ html.cc-open, html.cc-open body { overflow: hidden; }
 /* v15 — two website projects stacked beside the offer */
 .web-work { display: grid; gap: 22px; align-content: start; }
 .browser-screen.acacia { background: #b9c9c4; }
+
+/* v16 — more than one review */
+.testimonial + .testimonial { margin-top: clamp(48px, 7vw, 88px); padding-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--line, rgba(17,18,20,.1)); }
+.testimonial .stars { color: var(--gold); letter-spacing: .12em; }
